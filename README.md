@@ -1,6 +1,6 @@
 # grounded-tailor
 
-A LangGraph agent that rewrites resume bullets to target a job posting, and **cannot emit a bullet the resume doesn't support**. A deterministic grounding guard checks every draft, a human-review `interrupt()` pauses before anything is final, and an eval suite (local or LangSmith) proves the guarantee holds.
+A LangGraph agent that rewrites resume bullets to target a job posting, and **blocks invented numbers and claimed gap skills** before anything reaches the output. A deterministic grounding guard checks every draft, a human-review `interrupt()` pauses before anything is final, and an eval suite (local or LangSmith) proves the guarantee holds.
 
 ```
 START → extract ─→ draft ─→ check ──(issues, retries left)──→ draft
