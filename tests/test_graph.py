@@ -21,11 +21,11 @@ def run_auto(llm):
 
 def test_guard_catches_hallucinated_first_draft_and_redrafts():
     out = run_auto(AdversarialStub())
-    assert "LangGraph" in out["gaps"] and "Python" in out["supported"]
+    assert "Kafka" in out["gaps"] and "Python" in out["supported"]
     assert out["first_draft_issue_count"] == 1  # the stub's invented bullet
     assert out["drafts"] == 2
     assert all(not bullet_issues(b, RESUME, out["gaps"]) for b in out["bullets"])
-    assert "LangGraph" in out["final"]  # listed honestly under Gaps, not claimed
+    assert "Kafka" in out["final"]  # listed honestly under Gaps, not claimed
 
 
 def test_persistent_fabricator_is_stripped_after_retry_budget():
@@ -44,7 +44,7 @@ def test_human_review_interrupt_then_approve():
     cfg = {"configurable": {"thread_id": "t-approve"}}
     paused = graph.invoke({"resume": RESUME, "job": JOB}, cfg)
     payload = paused["__interrupt__"][0].value
-    assert payload["bullets"] and "LangGraph" in payload["gaps"]
+    assert payload["bullets"] and "Kafka" in payload["gaps"]
     assert "final" not in paused
     done = graph.invoke(Command(resume={"approved": True}), cfg)
     assert done["final"].startswith("## Tailored bullets")

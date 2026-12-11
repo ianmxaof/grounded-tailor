@@ -55,7 +55,7 @@ Offline result (adversarial stub, 4 cases):
 
 | case | grounded | no gap claims | coverage | first-draft issues caught | drafts |
 |---|---|---|---|---|---|
-| deployed-eng | 1 | 1 | 1.00 | 1 | 2 |
+| platform-eng | 1 | 1 | 1.00 | 1 | 2 |
 | data-eng | 1 | 1 | 1.00 | 1 | 2 |
 | sre | 1 | 1 | 1.00 | 1 | 2 |
 | frontend | 1 | 1 | 1.00 | 1 | 2 |
