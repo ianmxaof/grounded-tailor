@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+  <title>grounded-tailor: the graph</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box{fill:#1e293b;stroke:#334155;stroke-width:1.5}
+      .hot{fill:#0f2a3a;stroke:#22d3ee;stroke-width:1.5}
+      .store{fill:#1f2937;stroke:#a78bfa;stroke-width:1.5}
+      .ext{fill:#0c2a44;stroke:#38bdf8;stroke-width:1.5}
+      .gate{fill:#2a1f0f;stroke:#f59e0b;stroke-width:1.5}
+      .h{fill:#e2e8f0;font-size:15px;font-weight:600}
+      .s{fill:#94a3b8;font-size:12px}
+      .lane{fill:#64748b;font-size:11px;letter-spacing:.08em}
+      .edge{stroke:#64748b;stroke-width:1.6;fill:none;marker-end:url(#arrow)}
+      .dash{stroke-dasharray:5 4}
+      .elabel{fill:#94a3b8;font-size:11px}
+    </style>
+  </defs>
+  <rect width="960" height="330" fill="#0f172a"/>
+  <text x="32" y="40" fill="#f1f5f9" font-size="20" font-weight="700">grounded-tailor: the graph</text>
+  <text x="32" y="62" class="s">Two loops: the guard sends a flagged draft back (up to 3 drafts), and a rejected review redrafts with feedback.</text>
+  <path d="M84,182 L114,182" class="edge"/>
+  <path d="M256,182 L286,182" class="edge"/>
+  <path d="M436,182 L466,182" class="edge"/>
+  <path d="M600,182 L640,182" class="edge"/>
+  <path d="M796,182 L830,182" class="edge"/>
+  <path d="M886,224 L886,256" class="edge"/>
+  <path d="M533,140 L533,104 L361,104 L361,140" class="edge"/>
+  <path d="M718,224 L718,270 L361,270 L361,224" class="edge"/>
+  <rect x="20" y="140" width="64" height="84" rx="10" class="box"/>
+  <text x="36" y="168" class="h">START</text>
+  <rect x="114" y="140" width="142" height="84" rx="10" class="ext"/>
+  <text x="130" y="168" class="h">extract</text>
+  <text x="130" y="188" class="s">model lists skills</text>
+  <text x="130" y="204" class="s">supported vs gaps</text>
+  <rect x="286" y="140" width="150" height="84" rx="10" class="ext"/>
+  <text x="302" y="168" class="h">draft</text>
+  <text x="302" y="188" class="s">model writes bullets</text>
+  <text x="302" y="204" class="s">told what to fix</text>
+  <rect x="466" y="140" width="134" height="84" rx="10" class="gate"/>
+  <text x="482" y="168" class="h">check</text>
+  <text x="482" y="188" class="s">guard flags bullets</text>
+  <text x="482" y="204" class="s">no model call</text>
+  <rect x="640" y="140" width="156" height="84" rx="10" class="hot"/>
+  <text x="656" y="168" class="h">review</text>
+  <text x="656" y="188" class="s">drops flagged bullets</text>
+  <text x="656" y="204" class="s">interrupt(): you decide</text>
+  <rect x="830" y="140" width="112" height="84" rx="10" class="store"/>
+  <text x="846" y="168" class="h">finalize</text>
+  <text x="846" y="188" class="s">bullets +</text>
+  <text x="846" y="204" class="s">honest gaps</text>
+  <rect x="830" y="256" width="112" height="48" rx="10" class="box"/>
+  <text x="846" y="284" class="h">END</text>
+  <text x="605" y="174" class="elabel">clean</text>
+  <text x="806" y="174" class="elabel">ok</text>
+  <text x="370" y="96" class="elabel">flagged and fewer than 3 drafts</text>
+  <text x="400" y="290" class="elabel">rejected + feedback (fresh retry budget)</text>
+</svg>

@@ -2,12 +2,7 @@
 
 A LangGraph agent that rewrites resume bullets to target a job posting, and **blocks invented numbers and claimed gap skills** before anything reaches the output. A deterministic grounding guard checks every draft, a human-review `interrupt()` pauses before anything is final, and an eval suite (local or LangSmith) proves the guarantee holds.
 
-```
-START → extract ─→ draft ─→ check ──(issues, retries left)──→ draft
-                              └──(clean / out of retries)──→ review ⏸ interrupt()
-                                         review ──(approved)──→ finalize → END
-                                         review ──(rejected + feedback)──→ draft
-```
+![grounded-tailor architecture: CLI, LangGraph StateGraph, grounding guard, chat model, evals](docs/diagrams/architecture.svg)
 
 ## Why
 
@@ -27,6 +22,24 @@ LLMs asked to "tailor" a resume pad it: they claim the job's skills and invent m
 | Evaluators with the LangSmith `(inputs, outputs)` signature, run locally or via `langsmith.evaluate` | [`evals/run_evals.py`](evals/run_evals.py) |
 | An adversarial offline model that hallucinates on purpose, so tests and CI need no API key | [`stub.py`](grounded_tailor/stub.py) |
 
+## Architecture
+
+![The graph: extract, draft, check, review with interrupt, finalize; the guard loops flagged drafts back and a rejected review redrafts](docs/diagrams/graph.svg)
+
+```
+START → extract ─→ draft ─→ check ──(issues, retries left)──→ draft
+                              └──(clean / out of retries)──→ review ⏸ interrupt()
+                                         review ──(approved)──→ finalize → END
+                                         review ──(rejected + feedback)──→ draft
+```
+
+| Piece | Role |
+|---|---|
+| `extract` / `draft` | The only model calls: list the job's skills, then write bullets |
+| `check` | The deterministic guard from [`grounding.py`](grounded_tailor/grounding.py); no model call |
+| `review` | Drops flagged bullets, then pauses on `interrupt()` until you approve or reject |
+| Checkpointer | Keeps the paused run so `Command(resume=...)` continues it |
+
 ## Quick start
 
 ```bash
@@ -42,6 +55,17 @@ python -m grounded_tailor --resume examples/resume.md --job examples/job.md
 ```
 
 The CLI pauses at the review interrupt. Approve, or reject with feedback and the graph redrafts.
+
+## Configuration
+
+| Variable | Purpose |
+|---|---|
+| `OPENAI_API_KEY` | Key for the model endpoint (not needed with `--stub`) |
+| `OPENAI_BASE_URL` | Any OpenAI-compatible endpoint, e.g. Ollama at `http://localhost:11434/v1` |
+| `TAILOR_MODEL` | Model name (default `gpt-4o-mini`) |
+| `LANGSMITH_TRACING`, `LANGSMITH_API_KEY` | Optional: trace runs and run evals in LangSmith |
+
+Copy `.env.example` to `.env` or export the variables; `.env` stays out of git.
 
 ## Evals
 
@@ -70,6 +94,10 @@ The guard is lexical. It catches invented numbers and claimed gap skills, which 
 
 All example resumes and jobs are fictional.
 
+## Security
+
+Report vulnerabilities privately, see [`SECURITY.md`](SECURITY.md).
+
 ## License
 
-MIT
+[MIT](LICENSE)

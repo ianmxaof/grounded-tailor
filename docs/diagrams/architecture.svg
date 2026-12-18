@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+  <title>grounded-tailor: how the pieces fit</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box{fill:#1e293b;stroke:#334155;stroke-width:1.5}
+      .hot{fill:#0f2a3a;stroke:#22d3ee;stroke-width:1.5}
+      .store{fill:#1f2937;stroke:#a78bfa;stroke-width:1.5}
+      .ext{fill:#0c2a44;stroke:#38bdf8;stroke-width:1.5}
+      .gate{fill:#2a1f0f;stroke:#f59e0b;stroke-width:1.5}
+      .h{fill:#e2e8f0;font-size:15px;font-weight:600}
+      .s{fill:#94a3b8;font-size:12px}
+      .lane{fill:#64748b;font-size:11px;letter-spacing:.08em}
+      .edge{stroke:#64748b;stroke-width:1.6;fill:none;marker-end:url(#arrow)}
+      .dash{stroke-dasharray:5 4}
+      .elabel{fill:#94a3b8;font-size:11px}
+    </style>
+  </defs>
+  <rect width="960" height="400" fill="#0f172a"/>
+  <text x="32" y="40" fill="#f1f5f9" font-size="20" font-weight="700">grounded-tailor: how the pieces fit</text>
+  <text x="32" y="62" class="s">The model drafts; plain code decides what is grounded; a human approves before anything is final.</text>
+  <text x="32" y="100" class="lane">YOU</text>
+  <text x="302" y="100" class="lane">AGENT (LANGGRAPH)</text>
+  <text x="652" y="100" class="lane">MODEL</text>
+  <text x="32" y="262" class="lane">PROOF</text>
+  <path d="M232,158 L302,166" class="edge"/>
+  <path d="M582,166 L652,158" class="edge"/>
+  <path d="M582,166 L652,278" class="edge dash"/>
+  <path d="M442,222 L442,272" class="edge"/>
+  <path d="M232,320 L302,320" class="edge"/>
+  <rect x="32" y="110" width="200" height="96" rx="10" class="hot"/>
+  <text x="48" y="138" class="h">CLI</text>
+  <text x="48" y="158" class="s">python -m grounded_tailor</text>
+  <text x="48" y="174" class="s">resume.md + job.md in</text>
+  <text x="48" y="190" class="s">approve / reject at the pause</text>
+  <rect x="302" y="110" width="280" height="112" rx="10" class="hot"/>
+  <text x="318" y="138" class="h">StateGraph (graph.py)</text>
+  <text x="318" y="158" class="s">extract → draft → check</text>
+  <text x="318" y="174" class="s">→ review (interrupt) → finalize</text>
+  <text x="318" y="190" class="s">checkpointer holds the paused run</text>
+  <rect x="302" y="272" width="280" height="96" rx="10" class="gate"/>
+  <text x="318" y="300" class="h">Grounding guard (grounding.py)</text>
+  <text x="318" y="320" class="s">every number must be in the resume</text>
+  <text x="318" y="336" class="s">gap skills may not be claimed</text>
+  <text x="318" y="352" class="s">plain code, no model call</text>
+  <rect x="652" y="110" width="276" height="96" rx="10" class="ext"/>
+  <text x="668" y="138" class="h">Chat model (models.py)</text>
+  <text x="668" y="158" class="s">any OpenAI-compatible endpoint</text>
+  <text x="668" y="174" class="s">TAILOR_MODEL, OPENAI_BASE_URL</text>
+  <rect x="652" y="240" width="276" height="76" rx="10" class="box"/>
+  <text x="668" y="268" class="h">Stub model (stub.py)</text>
+  <text x="668" y="288" class="s">offline; invents a bullet on purpose</text>
+  <rect x="32" y="272" width="200" height="96" rx="10" class="store"/>
+  <text x="48" y="300" class="h">Evals (evals/)</text>
+  <text x="48" y="320" class="s">runs the graph, scores output</text>
+  <text x="48" y="336" class="s">local or LangSmith</text>
+  <text x="254" y="152" class="elabel">run</text>
+  <text x="602" y="152" class="elabel">calls</text>
+  <text x="604" y="250" class="elabel">--stub</text>
+  <text x="450" y="252" class="elabel">check</text>
+  <text x="246" y="312" class="elabel">asserts</text>
+</svg>
